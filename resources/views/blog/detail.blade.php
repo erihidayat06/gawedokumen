@@ -16,6 +16,7 @@
                 <span class="mx-2">/</span>
                 <span class="text-slate-900 dark:text-white truncate">{{ $blog->judul }}</span>
             </nav>
+            <div id="container-6f29d26bd793ac31baf4a0d1e93b6ea3"></div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
 
@@ -217,6 +218,8 @@
                             class="px-4 py-2 bg-slate-100 dark:bg-slate-900 rounded-xl text-xs font-bold dark:text-white">#GaweDokumen</span>
                     </div>
                 </article>
+
+
 
                 {{-- SIDEBAR --}}
                 <aside class="lg:col-span-4 space-y-10">

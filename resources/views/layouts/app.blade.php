@@ -70,7 +70,20 @@
             s.dataset.zone = '11846965', s.src = 'https://nap5k.com/tag.min.js'
         })([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))
     </script>
-
+    <script data-cfasync="false" src="https://bauval.org/14/5fd2d0749e4a88eb1c37794f48cb4201"></script>
+    <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/6f29d26bd793ac31baf4a0d1e93b6ea3">
+    </script>
+    <script data-cfasync="false" src="https://abscloud.org/1/623f6b91c4881e15f3554efcca39ede0"></script>
+    <script>
+        atOptions = {
+            'key': 'dd4d54ed54256449c3b51499662cd87c',
+            'format': 'iframe',
+            'height': 60,
+            'width': 468,
+            'params': {}
+        };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/dd4d54ed54256449c3b51499662cd87c"></script>
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
