@@ -19,6 +19,8 @@
                 <span class="text-slate-900 dark:text-white line-clamp-1">{{ Str::title($loker->posisi) }}</span>
             </nav>
 
+            <div id="container-6f29d26bd793ac31baf4a0d1e93b6ea3"></div>
+
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
                 <div class="lg:col-span-8 lg:order-first">
@@ -359,6 +361,36 @@
                                 </div>
                             </section>
 
+                            {{-- IKLAN DI TENGAH HALAMAN (MOBILE 320x50 & DESKTOP 728x90) --}}
+                            <div class="my-6 px-5 flex justify-center items-center">
+                                {{-- Mobile (< md): 320x50 --}}
+                                <div class="block md:hidden w-[320px] h-[50px] overflow-hidden rounded-lg">
+                                    <script>
+                                        atOptions = {
+                                            'key': '4b7411a0e9b38f07ae05437f0684f63c',
+                                            'format': 'iframe',
+                                            'height': 50,
+                                            'width': 320,
+                                            'params': {}
+                                        };
+                                    </script>
+                                    <script data-cfasync="false" src="https://bauval.org/22/4b7411a0e9b38f07ae05437f0684f63c"></script>
+                                </div>
+
+                                {{-- Desktop (>= md): 728x90 --}}
+                                <div class="hidden md:block w-[728px] max-w-full h-[90px] overflow-hidden rounded-xl">
+                                    <script>
+                                        atOptions = {
+                                            'key': '944208a2e94b4f8976b5c9787bb1df98',
+                                            'format': 'iframe',
+                                            'height': 90,
+                                            'width': 728,
+                                            'params': {}
+                                        };
+                                    </script>
+                                    <script data-cfasync="false" src="https://bauval.org/22/944208a2e94b4f8976b5c9787bb1df98"></script>
+                                </div>
+                            </div>
 
 
 
@@ -474,6 +506,37 @@
                                     </div>
                                 </section>
                             @endif
+                            {{-- IKLAN DI TENGAH HALAMAN (MOBILE 320x50 & DESKTOP 728x90) --}}
+                            <div class="my-6 px-5 flex justify-center items-center">
+                                {{-- Mobile (< md): 320x50 --}}
+                                <div class="block md:hidden w-[320px] h-[50px] overflow-hidden rounded-lg">
+                                    <script>
+                                        atOptions = {
+                                            'key': '4b7411a0e9b38f07ae05437f0684f63c',
+                                            'format': 'iframe',
+                                            'height': 50,
+                                            'width': 320,
+                                            'params': {}
+                                        };
+                                    </script>
+                                    <script data-cfasync="false" src="https://bauval.org/22/4b7411a0e9b38f07ae05437f0684f63c"></script>
+                                </div>
+
+                                {{-- Desktop (>= md): 728x90 --}}
+                                <div class="hidden md:block w-[728px] max-w-full h-[90px] overflow-hidden rounded-xl">
+                                    <script>
+                                        atOptions = {
+                                            'key': '944208a2e94b4f8976b5c9787bb1df98',
+                                            'format': 'iframe',
+                                            'height': 90,
+                                            'width': 728,
+                                            'params': {}
+                                        };
+                                    </script>
+                                    <script data-cfasync="false" src="https://bauval.org/22/944208a2e94b4f8976b5c9787bb1df98"></script>
+                                </div>
+                            </div>
+
                             {{-- Alamat & Map --}}
                             <section class="pt-8 border-t border-slate-50 dark:border-slate-800">
                                 <h3 class="text-lg md:text-2xl font-black dark:text-white mb-4">Lokasi & Alamat</h3>
@@ -576,6 +639,18 @@
                                         </a>
                                     @endif
                                 </div>
+                            </div>
+                            <div class="flex justify-center items-center overflow-hidden rounded-2xl">
+                                <script>
+                                    atOptions = {
+                                        'key': '50f2bc3b8d2fd29128fefeb262d69f98',
+                                        'format': 'iframe',
+                                        'height': 250,
+                                        'width': 300,
+                                        'params': {}
+                                    };
+                                </script>
+                                <script data-cfasync="false" src="https://bauval.org/22/50f2bc3b8d2fd29128fefeb262d69f98"></script>
                             </div>
                             {{-- Pembatas dengan Teks --}}
                             <div class="relative my-8">

@@ -114,12 +114,12 @@
                                 LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD,
                             );
 
-                            // KOREKSI: Query diubah hanya mencari '//h2' saja, tag h3 dibuang
                             $xpath = new \DOMXPath($dom);
-                            $headingNodes = $xpath->query('//h2');
 
+                            // 2. Ambil H2 untuk Daftar Isi
+                            $headingNodes = $xpath->query('//h2');
                             foreach ($headingNodes as $index => $node) {
-                                $text = $node->nodeValue;
+                                $text = trim($node->nodeValue);
                                 $slug = Str::slug($text) . '-' . $index;
 
                                 $node->setAttribute('id', $slug);
@@ -128,6 +128,68 @@
                                     'text' => $text,
                                     'slug' => $slug,
                                 ];
+                            }
+
+                            // 3. Sisipkan banner responsif (Mobile 320x50 & Desktop 728x90) di sela paragraf
+                            $paragraphs = $xpath->query('//p');
+                            $insertAfterIndex = 2; // setelah paragraf ke-3
+
+                            if ($paragraphs->length > $insertAfterIndex + 1) {
+                                $targetP = $paragraphs->item($insertAfterIndex);
+
+                                $adWrapper = $dom->createElement('div');
+                                $adWrapper->setAttribute('class', 'my-6 flex justify-center items-center not-prose');
+
+                                // MOBILE (< md): 320x50
+                                $mobileBox = $dom->createElement('div');
+                                $mobileBox->setAttribute(
+                                    'class',
+                                    'block md:hidden w-[320px] h-[50px] overflow-hidden rounded-lg',
+                                );
+
+                                $mobileConfig = $dom->createElement(
+                                    'script',
+                                    "atOptions = {'key' : '4b7411a0e9b38f07ae05437f0684f63c','format' : 'iframe','height' : 50,'width' : 320,'params' : {}};",
+                                );
+                                $mobileScript = $dom->createElement('script');
+                                $mobileScript->setAttribute('data-cfasync', 'false');
+                                $mobileScript->setAttribute(
+                                    'src',
+                                    'https://bauval.org/22/4b7411a0e9b38f07ae05437f0684f63c',
+                                );
+
+                                $mobileBox->appendChild($mobileConfig);
+                                $mobileBox->appendChild($mobileScript);
+
+                                // DESKTOP (>= md): 728x90
+                                $desktopBox = $dom->createElement('div');
+                                $desktopBox->setAttribute(
+                                    'class',
+                                    'hidden md:block w-[728px] max-w-full h-[90px] overflow-hidden rounded-xl',
+                                );
+
+                                $desktopConfig = $dom->createElement(
+                                    'script',
+                                    "atOptions = {'key' : '944208a2e94b4f8976b5c9787bb1df98','format' : 'iframe','height' : 90,'width' : 728,'params' : {}};",
+                                );
+                                $desktopScript = $dom->createElement('script');
+                                $desktopScript->setAttribute('data-cfasync', 'false');
+                                $desktopScript->setAttribute(
+                                    'src',
+                                    'https://bauval.org/22/944208a2e94b4f8976b5c9787bb1df98',
+                                );
+
+                                $desktopBox->appendChild($desktopConfig);
+                                $desktopBox->appendChild($desktopScript);
+
+                                $adWrapper->appendChild($mobileBox);
+                                $adWrapper->appendChild($desktopBox);
+
+                                if ($targetP->nextSibling) {
+                                    $targetP->parentNode->insertBefore($adWrapper, $targetP->nextSibling);
+                                } else {
+                                    $targetP->parentNode->appendChild($adWrapper);
+                                }
                             }
 
                             $htmlContent = $dom->saveHTML();
@@ -163,7 +225,6 @@
 
                                 <ul class="mt-4 space-y-2 text-sm border-t border-slate-200 dark:border-slate-800 pt-3">
                                     @foreach ($daftarIsi as $item)
-                                        {{-- Kelas li disederhanakan karena tipenya seragam (font-medium list-none) --}}
                                         <li class="font-medium list-none">
                                             <a href="#{{ $item['slug'] }}"
                                                 class="toc-link text-blue-600 dark:text-blue-400 hover:underline transition-colors duration-150 block py-0.5"
@@ -197,7 +258,6 @@
     [&_th]:px-4 [&_td]:px-4
     [&_th]:py-2 [&_td]:py-2
     [&_th]:bg-slate-100
-
     [&_blockquote]:border-l-4 [&_blockquote]:border-blue-500
     [&_blockquote]:bg-blue-50/50 dark:[&_blockquote]:bg-blue-950/20
     [&_blockquote]:px-6 [&_blockquote]:py-4
@@ -205,7 +265,6 @@
     [&_blockquote_p]:italic [&_blockquote_p]:text-slate-700 dark:[&_blockquote_p]:text-slate-300
     [&_blockquote_p]:font-medium [&_blockquote_p]:leading-relaxed
 ">
-
                         {{-- Menggunakan {!! !!} karena konten berasal dari CKEditor (HTML) --}}
                         {!! $htmlContent !!}
                     </div>
@@ -219,11 +278,9 @@
                     </div>
                 </article>
 
-
-
                 {{-- SIDEBAR --}}
                 <aside class="lg:col-span-4 space-y-10">
-                    <div class="sticky top-24 max-h-[calc(100vh-120px)] overflow-y-auto pr-2 custom-scrollbar">
+                    <div class="sticky top-24 overflow-y-auto pr-2 custom-scrollbar">
 
                         {{-- Input Search --}}
                         <form action="{{ route('blog.index') }}" method="GET" class="relative w-full mb-8">
@@ -251,46 +308,68 @@
                         </form>
 
                         {{-- ARTIKEL TERKAIT --}}
-                        <div
-                            class="bg-slate-50 dark:bg-slate-900/50 rounded-[2.5rem] p-6 border border-slate-100 dark:border-slate-800 mb-8">
-                            <h3 class="text-lg font-black dark:text-white mb-4">Artikel <span
-                                    class="text-blue-600">Terkait</span></h3>
-                            <div class="space-y-4">
-                                @forelse ($relatedBlogs as $related)
-                                    <a href="{{ route('blog.show', [$related->slug]) }}" class="flex gap-3 group">
-                                        <div
-                                            class="w-12 h-12 bg-slate-200 dark:bg-slate-800 rounded-xl flex-shrink-0 overflow-hidden">
-                                            <img src="{{ asset('storage/uploads/blog/' . $related->gambar) }}"
-                                                alt="{{ $related->judul }}"
-                                                class="w-full h-full object-cover group-hover:scale-110 transition-transform">
-                                        </div>
-                                        <div class="flex flex-col justify-center">
-                                            <h5
-                                                class="text-xs font-bold dark:text-white group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
-                                                {{ $related->judul }}
-                                            </h5>
-                                        </div>
-                                    </a>
-                                @empty
-                                    <p class="text-xs text-slate-400 italic">Tidak ada artikel terkait.</p>
-                                @endforelse
-                            </div>
-                        </div>
+                        <div class="space-y-6">
+                            {{-- ARTIKEL TERKAIT --}}
+                            <div
+                                class="bg-slate-50 dark:bg-slate-900/50 rounded-[2.5rem] p-6 border border-slate-100 dark:border-slate-800">
+                                <h3 class="text-lg font-black dark:text-white mb-4">
+                                    Artikel <span class="text-blue-600">Terkait</span>
+                                </h3>
 
-                        {{-- CALL TO ACTION --}}
-                        <div
-                            class="relative overflow-hidden p-6 rounded-[2.5rem] bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-xl shadow-blue-500/20">
-                            <div class="relative z-10">
-                                <h4 class="text-xl font-black mb-2">Siap Lamar Kerja?</h4>
-                                <p class="text-blue-100 text-xs mb-4 leading-relaxed">
-                                    Buat surat lamaran kerja profesional Anda dalam 2 menit.
-                                </p>
-                                <a href="/pekerja/surat-lamaran"
-                                    class="block w-full text-center bg-white text-blue-600 py-3 rounded-xl text-xs font-black hover:bg-blue-50 transition-colors">
-                                    Mulai Buat Sekarang
-                                </a>
+                                <div class="space-y-4">
+                                    @forelse ($relatedBlogs as $related)
+                                        <a href="{{ route('blog.show', [$related->slug]) }}"
+                                            class="flex items-center gap-3 group">
+                                            <div
+                                                class="w-12 h-12 bg-slate-200 dark:bg-slate-800 rounded-xl flex-shrink-0 overflow-hidden">
+                                                <img src="{{ asset('storage/uploads/blog/' . $related->gambar) }}"
+                                                    alt="{{ $related->judul }}"
+                                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                                            </div>
+                                            <div class="flex-1 min-w-0">
+                                                <h5
+                                                    class="text-xs font-bold dark:text-white group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
+                                                    {{ $related->judul }}
+                                                </h5>
+                                            </div>
+                                        </a>
+                                    @empty
+                                        <p class="text-xs text-slate-400 italic">Tidak ada artikel terkait.</p>
+                                    @endforelse
+                                </div>
                             </div>
-                            <div class="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+
+                            {{-- SLOT IKLAN (300x250) --}}
+                            <div class="flex justify-center items-center overflow-hidden rounded-2xl">
+                                <script>
+                                    atOptions = {
+                                        'key': '50f2bc3b8d2fd29128fefeb262d69f98',
+                                        'format': 'iframe',
+                                        'height': 250,
+                                        'width': 300,
+                                        'params': {}
+                                    };
+                                </script>
+                                <script data-cfasync="false" src="https://bauval.org/22/50f2bc3b8d2fd29128fefeb262d69f98"></script>
+                            </div>
+
+                            {{-- CALL TO ACTION --}}
+                            <div
+                                class="relative overflow-hidden p-6 rounded-[2.5rem] bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-xl shadow-blue-500/20">
+                                <div class="relative z-10">
+                                    <h4 class="text-xl font-black mb-2">Siap Lamar Kerja?</h4>
+                                    <p class="text-blue-100 text-xs mb-4 leading-relaxed">
+                                        Buat surat lamaran kerja profesional Anda dalam 2 menit.
+                                    </p>
+                                    <a href="/pekerja/surat-lamaran"
+                                        class="block w-full text-center bg-white text-blue-600 py-3 rounded-xl text-xs font-black hover:bg-blue-50 transition-colors">
+                                        Mulai Buat Sekarang
+                                    </a>
+                                </div>
+                                <div
+                                    class="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl pointer-events-none">
+                                </div>
+                            </div>
                         </div>
 
                     </div>

@@ -97,6 +97,7 @@
                     </div>
                 </form>
             </div>
+
             {{-- JUDUL DINAMIS --}}
             <div class="mb-8">
                 <h2 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white leading-tight">
@@ -117,6 +118,7 @@
                     @endif
                 </p>
             </div>
+            <div id="container-6f29d26bd793ac31baf4a0d1e93b6ea3"></div>
             {{-- GRID LOKER --}}
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                 @forelse ($lokers as $loker)

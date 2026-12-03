@@ -23,12 +23,17 @@
          </div>
 
          <div
-             class="my-6 min-h-[250px] bg-slate-50 dark:bg-slate-800/50 rounded-3xl border border-dashed border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center p-4">
-             <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-2">Advertisement</span>
-             <div class="text-slate-300 italic text-xs text-center">
-                 {{-- Taruh Script Iklan AdSense Kamu Di Sini --}}
-                 Iklan Display akan muncul di area ini
-             </div>
+             class="my-6 w-[300px]  mx-auto bg-slate-50 dark:bg-slate-800/50 rounded-3xl  flex items-center justify-center overflow-hidden">
+             <script>
+                 atOptions = {
+                     'key': '50f2bc3b8d2fd29128fefeb262d69f98',
+                     'format': 'iframe',
+                     'height': 250,
+                     'width': 300,
+                     'params': {}
+                 };
+             </script>
+             <script data-cfasync="false" src="https://bauval.org/22/50f2bc3b8d2fd29128fefeb262d69f98"></script>
          </div>
 
          <div class="flex flex-col gap-3">

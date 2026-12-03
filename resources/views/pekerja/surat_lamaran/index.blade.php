@@ -35,7 +35,9 @@
 
 
         <div class="mt-6 w-24 h-1 bg-blue-600 mx-auto rounded-full opacity-20"></div>
+        <div id="container-6f29d26bd793ac31baf4a0d1e93b6ea3"></div>
     </div>
+
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 m-5">
 
         @php
@@ -418,6 +420,21 @@
             </div>
         </div>
 
+        <div class="order-2 md:hidden my-2 flex justify-center items-center">
+            <div class="w-[320px] h-[50px] overflow-hidden rounded-lg">
+                <script>
+                    atOptions = {
+                        'key': '4b7411a0e9b38f07ae05437f0684f63c',
+                        'format': 'iframe',
+                        'height': 50,
+                        'width': 320,
+                        'params': {}
+                    };
+                </script>
+                <script data-cfasync="false" src="https://bauval.org/22/4b7411a0e9b38f07ae05437f0684f63c"></script>
+            </div>
+        </div>
+
         <div
             class="order-2 md:order-1 w-full h-[500px] md:h-[700px] border bg-gray-300 overflow-hidden relative touch-none flex justify-center items-start rounded-xl">
             <div
@@ -559,6 +576,37 @@
             </div>
         </div>
 
+    </div>
+
+    {{-- IKLAN DI TENGAH HALAMAN (MOBILE 320x50 & DESKTOP 728x90) --}}
+    <div class="my-6 px-5 flex justify-center items-center">
+        {{-- Mobile (< md): 320x50 --}}
+        <div class="block md:hidden w-[320px] h-[50px] overflow-hidden rounded-lg">
+            <script>
+                atOptions = {
+                    'key': '4b7411a0e9b38f07ae05437f0684f63c',
+                    'format': 'iframe',
+                    'height': 50,
+                    'width': 320,
+                    'params': {}
+                };
+            </script>
+            <script data-cfasync="false" src="https://bauval.org/22/4b7411a0e9b38f07ae05437f0684f63c"></script>
+        </div>
+
+        {{-- Desktop (>= md): 728x90 --}}
+        <div class="hidden md:block w-[728px] max-w-full h-[90px] overflow-hidden rounded-xl">
+            <script>
+                atOptions = {
+                    'key': '944208a2e94b4f8976b5c9787bb1df98',
+                    'format': 'iframe',
+                    'height': 90,
+                    'width': 728,
+                    'params': {}
+                };
+            </script>
+            <script data-cfasync="false" src="https://bauval.org/22/944208a2e94b4f8976b5c9787bb1df98"></script>
+        </div>
     </div>
 
     <div class="mx-5">
